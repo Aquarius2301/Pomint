@@ -1,11 +1,11 @@
 import { useEffect } from "react";
 import { ConfigProvider, App as AntdApp, theme as AntdTheme } from "antd";
-import { useAppInfoStore, useThemeStore } from "./stores";
+import { useAppInfoStore, useLayoutStore } from "./stores";
 import { AppRoutes } from "./routes";
 import { getAppInfo, installTauriBridge } from "./api";
 
 export function App() {
-  const { displayMode } = useThemeStore();
+  const { displayMode } = useLayoutStore();
   const { setAppInfo } = useAppInfoStore();
 
   installTauriBridge();

@@ -1,4 +1,5 @@
-import { Flex } from "antd";
+import { EyeInvisibleOutlined, EyeOutlined } from "@ant-design/icons";
+import { Button, Flex, Tooltip, theme } from "antd";
 import { useEffect } from "react";
 import {
   DefaultTimer,
@@ -8,7 +9,7 @@ import {
 } from "./components";
 import { type PomodoroProps } from "@/hooks";
 import { playClick } from "@/utils/sound";
-import { useSettingsStore } from "@/stores";
+import { useLayoutStore, useSettingsStore } from "@/stores";
 
 export function TimerPage(props: PomodoroProps) {
   const {
@@ -27,6 +28,8 @@ export function TimerPage(props: PomodoroProps) {
   const { enableSound, soundVolume } = useSettingsStore(
     (state) => state.settings,
   );
+  const { sidebarHidden, toggleSidebarHidden } = useLayoutStore();
+  const { token } = theme.useToken();
 
   const handleClick = (onClick: () => void) => {
     playClick();
@@ -91,6 +94,27 @@ export function TimerPage(props: PomodoroProps) {
       }}
     >
       {renderTimer()}
+
+      <Tooltip title={sidebarHidden ? "Show sidebar" : "Hide sidebar"}>
+        <Button
+          type="text"
+          shape="circle"
+          aria-label={sidebarHidden ? "Show sidebar" : "Hide sidebar"}
+          icon={sidebarHidden ? <EyeOutlined /> : <EyeInvisibleOutlined />}
+          onClick={() => handleClick(toggleSidebarHidden)}
+          style={{
+            position: "fixed",
+            right: 24,
+            bottom: 24,
+            zIndex: 10,
+            width: 40,
+            height: 40,
+            fontSize: 18,
+            background: token.colorBgContainer,
+            boxShadow: token.boxShadowSecondary,
+          }}
+        />
+      </Tooltip>
     </Flex>
   );
 }

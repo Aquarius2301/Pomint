@@ -12,7 +12,7 @@ import {
   SettingOutlined,
   SunOutlined,
 } from "@ant-design/icons";
-import { useAppInfoStore, useThemeStore } from "@/stores";
+import { useAppInfoStore, useLayoutStore } from "@/stores";
 import Text from "antd/es/typography/Text";
 import { PageKey } from "@/routes";
 
@@ -41,115 +41,117 @@ export function AppLayout({
   children,
 }: AppLayoutProps) {
   const [collapsed, setCollapsed] = useState(true);
-  const { displayMode, changeMode } = useThemeStore();
+  const { displayMode, changeMode, sidebarHidden } = useLayoutStore();
   const { appName, version } = useAppInfoStore((state) => state.info);
   const { token } = theme.useToken();
   const isDark = displayMode === "dark";
 
   return (
     <Layout style={{ height: "100vh", background: token.colorBgLayout }}>
-      <Sider
-        collapsible
-        collapsed={collapsed}
-        onCollapse={setCollapsed}
-        trigger={null}
-        width={SIDER_WIDTH}
-        collapsedWidth={COLLAPSED_WIDTH}
-        theme="light"
-        style={{
-          height: "100vh",
-          background: token.colorBgContainer,
-          borderRight: `1px solid ${token.colorBorderSecondary}`,
-        }}
-        styles={{ body: { display: "flex", flexDirection: "column" } }}
-      >
-        <div
+      {!sidebarHidden && (
+        <Sider
+          collapsible
+          collapsed={collapsed}
+          onCollapse={setCollapsed}
+          trigger={null}
+          width={SIDER_WIDTH}
+          collapsedWidth={COLLAPSED_WIDTH}
+          theme="light"
           style={{
-            height: HEADER_HEIGHT,
-            flexShrink: 0,
-            display: "flex",
-            alignItems: "center",
-            justifyContent: "center",
-            gap: 12,
-            padding: collapsed ? "0 12px" : "0 16px",
-            borderBottom: `1px solid ${token.colorBorderSecondary}`,
-            overflow: "hidden",
+            height: "100vh",
+            background: token.colorBgContainer,
+            borderRight: `1px solid ${token.colorBorderSecondary}`,
           }}
+          styles={{ body: { display: "flex", flexDirection: "column" } }}
         >
-          <Image
-            aria-disabled
-            src="/icon.png"
-            alt={appName}
-            preview={false}
-            width={44}
-            height={44}
-            style={{ objectFit: "contain" }}
-          />
-          {!collapsed && (
-            <Space vertical size={0}>
-              <Text strong>{appName}</Text>
-              <Text strong type="secondary" style={{ fontSize: 12 }}>
-                {version}
-              </Text>
-            </Space>
-          )}
-        </div>
-
-        <Menu
-          mode="inline"
-          selectedKeys={[activePage]}
-          items={menuItems}
-          onClick={({ key }) => onNavigate(key as PageKey)}
-          style={{
-            flex: 1,
-            minHeight: 0,
-            overflowY: "auto",
-            borderInlineEnd: "none",
-            background: "transparent",
-          }}
-        />
-
-        <div
-          style={{
-            flexShrink: 0,
-            padding: 12,
-            borderTop: `1px solid ${token.colorBorderSecondary}`,
-            display: "flex",
-            flexDirection: "column",
-            gap: 8,
-            alignItems: collapsed ? "center" : "stretch",
-          }}
-        >
-          <Tooltip
-            title={
-              collapsed
-                ? isDark
-                  ? "Switch to light mode"
-                  : "Switch to dark mode"
-                : undefined
-            }
-            placement="right"
+          <div
+            style={{
+              height: HEADER_HEIGHT,
+              flexShrink: 0,
+              display: "flex",
+              alignItems: "center",
+              justifyContent: "center",
+              gap: 12,
+              padding: collapsed ? "0 12px" : "0 16px",
+              borderBottom: `1px solid ${token.colorBorderSecondary}`,
+              overflow: "hidden",
+            }}
           >
-            <Button
-              type="text"
-              icon={isDark ? <MoonOutlined /> : <SunOutlined />}
-              onClick={changeMode}
-              style={{ width: "100%", textAlign: "left" }}
-            >
-              {!collapsed && (isDark ? "Dark mode" : "Light mode")}
-            </Button>
-          </Tooltip>
-
-          <Tooltip title={collapsed ? "Expand" : "Collapse"} placement="right">
-            <Button
-              type="text"
-              icon={collapsed ? <MenuUnfoldOutlined /> : <MenuFoldOutlined />}
-              onClick={() => setCollapsed((value) => !value)}
-              style={{ width: "100%" }}
+            <Image
+              aria-disabled
+              src="/icon.png"
+              alt={appName}
+              preview={false}
+              width={44}
+              height={44}
+              style={{ objectFit: "contain" }}
             />
-          </Tooltip>
-        </div>
-      </Sider>
+            {!collapsed && (
+              <Space vertical size={0}>
+                <Text strong>{appName}</Text>
+                <Text strong type="secondary" style={{ fontSize: 12 }}>
+                  {version}
+                </Text>
+              </Space>
+            )}
+          </div>
+
+          <Menu
+            mode="inline"
+            selectedKeys={[activePage]}
+            items={menuItems}
+            onClick={({ key }) => onNavigate(key as PageKey)}
+            style={{
+              flex: 1,
+              minHeight: 0,
+              overflowY: "auto",
+              borderInlineEnd: "none",
+              background: "transparent",
+            }}
+          />
+
+          <div
+            style={{
+              flexShrink: 0,
+              padding: 12,
+              borderTop: `1px solid ${token.colorBorderSecondary}`,
+              display: "flex",
+              flexDirection: "column",
+              gap: 8,
+              alignItems: collapsed ? "center" : "stretch",
+            }}
+          >
+            <Tooltip
+              title={
+                collapsed
+                  ? isDark
+                    ? "Switch to light mode"
+                    : "Switch to dark mode"
+                  : undefined
+              }
+              placement="right"
+            >
+              <Button
+                type="text"
+                icon={isDark ? <MoonOutlined /> : <SunOutlined />}
+                onClick={changeMode}
+                style={{ width: "100%", textAlign: "left" }}
+              >
+                {!collapsed && (isDark ? "Dark mode" : "Light mode")}
+              </Button>
+            </Tooltip>
+
+            <Tooltip title={collapsed ? "Expand" : "Collapse"} placement="right">
+              <Button
+                type="text"
+                icon={collapsed ? <MenuUnfoldOutlined /> : <MenuFoldOutlined />}
+                onClick={() => setCollapsed((value) => !value)}
+                style={{ width: "100%" }}
+              />
+            </Tooltip>
+          </div>
+        </Sider>
+      )}
 
       <Content
         style={{

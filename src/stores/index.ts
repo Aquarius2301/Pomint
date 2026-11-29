@@ -1,8 +1,8 @@
 export {
-  useThemeStore,
-  type ThemeStore,
+  useLayoutStore,
+  type LayoutStore,
   type DisplayMode,
-} from "./useThemeStore";
+} from "./useLayoutStore";
 
 export {
   useSettingsStore,

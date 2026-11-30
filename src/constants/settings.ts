@@ -18,4 +18,5 @@ export const DEFAULT_SETTINGS: AppSettings = {
   soundVolume: 1,
   timerStyle: "default",
   enabledTray: true,
+  launchOnStartup: false,
 };

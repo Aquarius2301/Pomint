@@ -1,6 +1,11 @@
 import { AppLayout } from "@/layouts";
 import { TimerPage, AboutPage, ChangelogPage, SettingsPage } from "@/pages";
-import { usePomodoro, useSystemTray, type PomodoroProps } from "@/hooks";
+import {
+  useAutoStart,
+  usePomodoro,
+  useSystemTray,
+  type PomodoroProps,
+} from "@/hooks";
 import { type ReactNode, useState } from "react";
 
 export type PageKey = "timer" | "settings" | "about" | "changelog";
@@ -25,6 +30,7 @@ export function AppRoutes() {
   const pomodoro = usePomodoro();
 
   useSystemTray(pomodoro);
+  useAutoStart();
 
   return (
     <AppLayout activePage={activePage} onNavigate={setActivePage}>

@@ -163,7 +163,11 @@ export function SettingsPage() {
         <NotificationTab onClickTestNotification={handleTestNotification} />
       ),
     },
-    { key: "system", label: "System", children: <SystemTab /> },
+    {
+      key: "system",
+      label: "System",
+      children: <SystemTab isPortable={isPortable} />,
+    },
   ];
 
   const renderButton = () => {

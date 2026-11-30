@@ -1,0 +1,3 @@
+.todo-input::placeholder {
+  color: var(--todo-placeholder);
+}

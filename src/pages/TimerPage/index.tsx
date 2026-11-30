@@ -6,6 +6,7 @@ import {
   DigitalTimer,
   type PomodoroTimerProps,
   SplitTimer,
+  TodoSidebar,
 } from "./components";
 import { type PomodoroProps } from "@/hooks";
 import { playClick } from "@/utils/sound";
@@ -94,6 +95,8 @@ export default function TimerPage(props: PomodoroProps) {
       }}
     >
       {renderTimer()}
+
+      <TodoSidebar />
 
       <Tooltip title={sidebarHidden ? "Show sidebar" : "Hide sidebar"}>
         <Button

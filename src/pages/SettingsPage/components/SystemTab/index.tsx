@@ -1,4 +1,4 @@
-import { SwitchOption } from "@/components/SwitchOption";
+import { SwitchOption } from "@/components";
 import { useSettingsStore } from "@/stores";
 import { Alert, Divider, Flex } from "antd";
 

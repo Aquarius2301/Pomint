@@ -35,7 +35,7 @@ interface AppLayoutProps {
   children?: ReactNode;
 }
 
-export function AppLayout({
+export default function AppLayout({
   activePage,
   onNavigate,
   children,
@@ -141,7 +141,10 @@ export function AppLayout({
               </Button>
             </Tooltip>
 
-            <Tooltip title={collapsed ? "Expand" : "Collapse"} placement="right">
+            <Tooltip
+              title={collapsed ? "Expand" : "Collapse"}
+              placement="right"
+            >
               <Button
                 type="text"
                 icon={collapsed ? <MenuUnfoldOutlined /> : <MenuFoldOutlined />}

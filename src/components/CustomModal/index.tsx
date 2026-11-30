@@ -8,7 +8,7 @@ export interface CustomModalProps {
   buttons?: ReactNode;
 }
 
-export function CustomModal({
+export default function CustomModal({
   open,
   title,
   children,

@@ -6,7 +6,8 @@ import {
   useSystemTray,
   type PomodoroProps,
 } from "@/hooks";
-import { type ReactNode, useState } from "react";
+import { type ReactNode, Suspense, useState } from "react";
+import { PageLoading } from "@/components";
 
 export type PageKey = "timer" | "settings" | "about" | "changelog";
 
@@ -25,7 +26,7 @@ function renderPage(page: PageKey, pomodoro: PomodoroProps): ReactNode {
   }
 }
 
-export function AppRoutes() {
+export default function AppRoutes() {
   const [activePage, setActivePage] = useState<PageKey>("timer");
   const pomodoro = usePomodoro();
 
@@ -34,7 +35,9 @@ export function AppRoutes() {
 
   return (
     <AppLayout activePage={activePage} onNavigate={setActivePage}>
-      {renderPage(activePage, pomodoro)}
+      <Suspense fallback={<PageLoading />}>
+        {renderPage(activePage, pomodoro)}
+      </Suspense>
     </AppLayout>
   );
 }

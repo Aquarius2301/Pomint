@@ -11,7 +11,7 @@ import { type PomodoroProps } from "@/hooks";
 import { playClick } from "@/utils/sound";
 import { useLayoutStore, useSettingsStore } from "@/stores";
 
-export function TimerPage(props: PomodoroProps) {
+export default function TimerPage(props: PomodoroProps) {
   const {
     mode,
     running,

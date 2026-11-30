@@ -13,7 +13,7 @@ export interface SlideOptionProps {
   onChangeComplete?: (value: number) => void;
 }
 
-export function SlideOption({
+export default function SlideOption({
   label,
   value,
   min,

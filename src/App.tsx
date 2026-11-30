@@ -4,7 +4,7 @@ import { useAppInfoStore, useLayoutStore } from "./stores";
 import { AppRoutes } from "./routes";
 import { getAppInfo, installTauriBridge } from "./api";
 
-export function App() {
+export default function App() {
   const { displayMode } = useLayoutStore();
   const { setAppInfo } = useAppInfoStore();
 

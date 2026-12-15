@@ -1,25 +1,20 @@
-import { useState } from "react";
-import type { ReactNode } from "react";
-import { Button, Card, Image, Layout, Menu, Space, Tooltip, theme } from "antd";
+﻿import type { ReactNode } from "react";
+import { Button, Card, Image, Layout, Menu, Tooltip, theme } from "antd";
 import type { MenuProps } from "antd";
 import {
   ClockCircleOutlined,
   FileTextOutlined,
   InfoCircleOutlined,
-  MenuFoldOutlined,
-  MenuUnfoldOutlined,
   MoonOutlined,
   SettingOutlined,
   SunOutlined,
 } from "@ant-design/icons";
 import { useAppInfoStore, useLayoutStore } from "@/stores";
-import Text from "antd/es/typography/Text";
 import { PageKey } from "@/routes";
 
 const { Sider, Content } = Layout;
 
 const HEADER_HEIGHT = 64;
-const SIDER_WIDTH = 150;
 const COLLAPSED_WIDTH = 50;
 
 const menuItems: MenuProps["items"] = [
@@ -40,9 +35,8 @@ export default function AppLayout({
   onNavigate,
   children,
 }: AppLayoutProps) {
-  const [collapsed, setCollapsed] = useState(true);
   const { displayMode, changeMode, sidebarHidden } = useLayoutStore();
-  const { appName, version } = useAppInfoStore((state) => state.info);
+  const { appName } = useAppInfoStore((state) => state.info);
   const { token } = theme.useToken();
   const isDark = displayMode === "dark";
 
@@ -50,11 +44,9 @@ export default function AppLayout({
     <Layout style={{ height: "100vh", background: token.colorBgLayout }}>
       {!sidebarHidden && (
         <Sider
-          collapsible
-          collapsed={collapsed}
-          onCollapse={setCollapsed}
+          collapsed
           trigger={null}
-          width={SIDER_WIDTH}
+          width={COLLAPSED_WIDTH}
           collapsedWidth={COLLAPSED_WIDTH}
           theme="light"
           style={{
@@ -72,7 +64,7 @@ export default function AppLayout({
               alignItems: "center",
               justifyContent: "center",
               gap: 12,
-              padding: collapsed ? "0 12px" : "0 16px",
+              padding: "0 12px",
               borderBottom: `1px solid ${token.colorBorderSecondary}`,
               overflow: "hidden",
             }}
@@ -86,14 +78,6 @@ export default function AppLayout({
               height={44}
               style={{ objectFit: "contain" }}
             />
-            {!collapsed && (
-              <Space vertical size={0}>
-                <Text strong>{appName}</Text>
-                <Text strong type="secondary" style={{ fontSize: 12 }}>
-                  {version}
-                </Text>
-              </Space>
-            )}
           </div>
 
           <Menu
@@ -118,17 +102,11 @@ export default function AppLayout({
               display: "flex",
               flexDirection: "column",
               gap: 8,
-              alignItems: collapsed ? "center" : "stretch",
+              alignItems: "center",
             }}
           >
             <Tooltip
-              title={
-                collapsed
-                  ? isDark
-                    ? "Switch to light mode"
-                    : "Switch to dark mode"
-                  : undefined
-              }
+              title={isDark ? "Switch to light mode" : "Switch to dark mode"}
               placement="right"
             >
               <Button
@@ -136,20 +114,6 @@ export default function AppLayout({
                 icon={isDark ? <MoonOutlined /> : <SunOutlined />}
                 onClick={changeMode}
                 style={{ width: "100%", textAlign: "left" }}
-              >
-                {!collapsed && (isDark ? "Dark mode" : "Light mode")}
-              </Button>
-            </Tooltip>
-
-            <Tooltip
-              title={collapsed ? "Expand" : "Collapse"}
-              placement="right"
-            >
-              <Button
-                type="text"
-                icon={collapsed ? <MenuUnfoldOutlined /> : <MenuFoldOutlined />}
-                onClick={() => setCollapsed((value) => !value)}
-                style={{ width: "100%" }}
               />
             </Tooltip>
           </div>

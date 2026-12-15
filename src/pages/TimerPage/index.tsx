@@ -1,5 +1,5 @@
 import { EyeInvisibleOutlined, EyeOutlined } from "@ant-design/icons";
-import { Button, Flex, Tooltip, theme } from "antd";
+import { Button, Flex, Tooltip, Typography, theme } from "antd";
 import { useEffect } from "react";
 import {
   DefaultTimer,
@@ -10,7 +10,7 @@ import {
 } from "./components";
 import { type PomodoroProps } from "@/hooks";
 import { playClick } from "@/utils/sound";
-import { useLayoutStore, useSettingsStore } from "@/stores";
+import { useAppInfoStore, useLayoutStore, useSettingsStore } from "@/stores";
 
 export default function TimerPage(props: PomodoroProps) {
   const {
@@ -30,6 +30,7 @@ export default function TimerPage(props: PomodoroProps) {
     (state) => state.settings,
   );
   const { sidebarHidden, toggleSidebarHidden } = useLayoutStore();
+  const version = useAppInfoStore((state) => state.info.version);
   const { token } = theme.useToken();
 
   const handleClick = (onClick: () => void) => {
@@ -91,12 +92,26 @@ export default function TimerPage(props: PomodoroProps) {
         minHeight: "100%",
         height: "100%",
         width: "100%",
-        position: timerStyle === "split" ? "relative" : undefined,
+        position: "relative",
       }}
     >
       {renderTimer()}
 
       <TodoSidebar />
+
+      <Typography.Text
+        type="secondary"
+        style={{
+          position: "absolute",
+          top: 0,
+          right: 0,
+          fontSize: 12,
+          lineHeight: 1,
+          userSelect: "none",
+        }}
+      >
+        {version}
+      </Typography.Text>
 
       <Tooltip title={sidebarHidden ? "Show sidebar" : "Hide sidebar"}>
         <Button

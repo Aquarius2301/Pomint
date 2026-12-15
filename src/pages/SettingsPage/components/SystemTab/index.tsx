@@ -7,9 +7,8 @@ interface SystemTabProps {
 }
 
 export function SystemTab({ isPortable }: SystemTabProps) {
-  const { enabledTray, launchOnStartup } = useSettingsStore(
-    (state) => state.settings,
-  );
+  const { enabledTray, launchOnStartup, keepScreenAwakeDuringTimer } =
+    useSettingsStore((state) => state.settings);
 
   const { updateSettings } = useSettingsStore();
 
@@ -39,6 +38,16 @@ export function SystemTab({ isPortable }: SystemTabProps) {
           description="If you move or rename Pomint.exe, automatic startup is paused until you open it once from the new location."
         />
       )}
+      <Divider orientation="horizontal" plain titlePlacement="left">
+        Power
+      </Divider>
+      <SwitchOption
+        label="Keep screen awake while timer is running"
+        checked={keepScreenAwakeDuringTimer}
+        onChange={(value) =>
+          updateSettings({ keepScreenAwakeDuringTimer: value })
+        }
+      />
     </Flex>
   );
 }

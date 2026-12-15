@@ -49,6 +49,10 @@ export interface AppSettings {
    */
   enabledTray: boolean;
   launchOnStartup: boolean;
+  /**
+   * Indicates whether the screen should be kept awake while the timer is running.
+   */
+  keepScreenAwakeDuringTimer: boolean;
 }
 
 export interface SettingsStore {

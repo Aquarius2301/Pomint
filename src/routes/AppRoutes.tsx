@@ -2,6 +2,7 @@ import { AppLayout } from "@/layouts";
 import { TimerPage, AboutPage, ChangelogPage, SettingsPage } from "@/pages";
 import {
   useAutoStart,
+  useKeepScreenAwake,
   usePomodoro,
   useSystemTray,
   type PomodoroProps,
@@ -32,6 +33,7 @@ export default function AppRoutes() {
 
   useSystemTray(pomodoro);
   useAutoStart();
+  useKeepScreenAwake(pomodoro.running);
 
   return (
     <AppLayout activePage={activePage} onNavigate={setActivePage}>

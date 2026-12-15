@@ -48,3 +48,9 @@ export async function setLaunchOnStartup(enabled: boolean): Promise<void> {
   if (enabled) await enable();
   else await disable();
 }
+
+export async function setKeepScreenAwake(enabled: boolean): Promise<void> {
+  if (!isTauri()) return;
+
+  await invoke("set_keep_screen_awake", { enabled });
+}

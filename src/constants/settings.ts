@@ -19,4 +19,5 @@ export const DEFAULT_SETTINGS: AppSettings = {
   timerStyle: "default",
   enabledTray: true,
   launchOnStartup: false,
+  keepScreenAwakeDuringTimer: false,
 };

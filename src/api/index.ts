@@ -3,4 +3,5 @@ export {
   getAppInfo,
   isTauri,
   setLaunchOnStartup,
+  setKeepScreenAwake,
 } from "./tauri";

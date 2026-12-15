@@ -5,10 +5,100 @@
     <link rel="icon" type="image/svg+xml" href="/vite.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Pomint</title>
+
+    <style>
+      .splash {
+        position: fixed;
+        inset: 0;
+        display: grid;
+        place-items: center;
+        background: #171717;
+        color: #fafafa;
+        font-family: sans-serif;
+      }
+
+      .splash__content {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+      }
+
+      .splash__icon {
+        width: 56px;
+        height: 56px;
+        display: grid;
+        place-items: center;
+        border-radius: 16px;
+        background: #292929;
+        margin-bottom: 18px;
+      }
+
+      .splash h1 {
+        font-size: 28px;
+        margin: 0;
+        font-weight: 650;
+      }
+
+      .splash__subtitle {
+        font-size: 12px;
+        color: #a3a3a3;
+        margin: 8px 0 30px;
+      }
+
+      .splash__progress {
+        width: 120px;
+        height: 3px;
+        background: #404040;
+        border-radius: 10px;
+        overflow: hidden;
+      }
+
+      .splash__progress::after {
+        content: "";
+        display: block;
+        width: 35%;
+        height: 100%;
+        background: #fafafa;
+        border-radius: inherit;
+        animation: splash-progress 1.2s ease-in-out infinite;
+      }
+
+      .splash__status {
+        margin-top: 12px;
+        font-size: 11px;
+        color: #737373;
+      }
+
+      @keyframes splash-progress {
+        from {
+          transform: translateX(-110%);
+        }
+        to {
+          transform: translateX(350%);
+        }
+      }
+    </style>
   </head>
 
   <body>
-    <div id="root"></div>
+    <div id="root">
+      <div class="splash">
+        <div class="splash__content">
+          <div class="splash__icon">
+            <img src="icon.png" alt="Pomint Logo" width="32" height="32" />
+          </div>
+
+          <h1>Pomint</h1>
+          <p class="splash__subtitle">
+            Stay focused. Work better. Take a break.
+          </p>
+
+          <div class="splash__progress"></div>
+
+          <span class="splash__status"> Preparing your workspace... </span>
+        </div>
+      </div>
+    </div>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>

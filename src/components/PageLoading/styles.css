@@ -1,0 +1,85 @@
+.loading-container {
+  position: relative;
+  min-height: 160px;
+}
+
+.loading-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgb(255 255 255 / 35%);
+  cursor: wait;
+  animation: loading-fade-in 0.2s ease-out;
+}
+
+.loading-overlay--full-screen {
+  position: fixed;
+}
+
+.loading-box {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  padding: 20px 28px;
+  border-radius: 12px;
+  background: #fff;
+  box-shadow: 0 8px 24px rgb(0 0 0 / 12%);
+}
+
+.loading-spinner {
+  width: 40px;
+  height: 40px;
+  border: 4px solid #e5e7eb;
+  border-top-color: #2563eb;
+  border-radius: 50%;
+  animation: loading-spin 0.8s linear infinite;
+}
+
+.loading-text {
+  font-size: 14px;
+  color: #374151;
+}
+
+[data-theme="dark"] .loading-overlay {
+  background: rgb(0 0 0 / 35%);
+}
+
+[data-theme="dark"] .loading-box {
+  background: #1f1f1f;
+  box-shadow: 0 8px 24px rgb(0 0 0 / 45%);
+}
+
+[data-theme="dark"] .loading-spinner {
+  border-color: #444;
+  border-top-color: #60a5fa;
+}
+
+[data-theme="dark"] .loading-text {
+  color: #e5e7eb;
+}
+
+@keyframes loading-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes loading-fade-in {
+  from {
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .loading-spinner {
+    animation-duration: 2s;
+  }
+
+  .loading-overlay {
+    animation: none;
+  }
+}

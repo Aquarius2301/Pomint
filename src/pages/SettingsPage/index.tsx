@@ -19,7 +19,7 @@ function getErrorMessage(error: unknown) {
   return error instanceof Error ? error.message : String(error);
 }
 
-export function SettingsPage() {
+export default function SettingsPage() {
   const [resetModalOpen, setResetModalOpen] = useState(false);
   const [updateModalOpen, setUpdateModalOpen] = useState(false);
   const [updateInfo, setUpdateInfo] = useState<UpdateInfo | null>(null);
@@ -163,7 +163,11 @@ export function SettingsPage() {
         <NotificationTab onClickTestNotification={handleTestNotification} />
       ),
     },
-    { key: "system", label: "System", children: <SystemTab /> },
+    {
+      key: "system",
+      label: "System",
+      children: <SystemTab isPortable={isPortable} />,
+    },
   ];
 
   const renderButton = () => {

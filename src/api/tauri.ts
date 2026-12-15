@@ -2,6 +2,7 @@ import { DEFAULT_APP_INFO } from "@/constants";
 import { AppInfo } from "@/stores";
 import { getName, getVersion } from "@tauri-apps/api/app";
 import { invoke } from "@tauri-apps/api/core";
+import { disable, enable } from "@tauri-apps/plugin-autostart";
 
 interface NotificationPayload {
   title: string;
@@ -39,4 +40,17 @@ export async function getAppInfo(): Promise<AppInfo> {
   const [appName, version] = await Promise.all([getName(), getVersion()]);
 
   return { appName, version };
+}
+
+export async function setLaunchOnStartup(enabled: boolean): Promise<void> {
+  if (!isTauri()) return;
+
+  if (enabled) await enable();
+  else await disable();
+}
+
+export async function setKeepScreenAwake(enabled: boolean): Promise<void> {
+  if (!isTauri()) return;
+
+  await invoke("set_keep_screen_awake", { enabled });
 }

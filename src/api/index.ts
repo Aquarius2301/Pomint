@@ -1,1 +1,7 @@
-export { installTauriBridge, getAppInfo, isTauri } from "./tauri";
+export {
+  installTauriBridge,
+  getAppInfo,
+  isTauri,
+  setLaunchOnStartup,
+  setKeepScreenAwake,
+} from "./tauri";

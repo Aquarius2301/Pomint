@@ -8,7 +8,11 @@ export interface SwitchOptionProps {
   onChange: (value: boolean) => void;
 }
 
-export function SwitchOption({ label, checked, onChange }: SwitchOptionProps) {
+export default function SwitchOption({
+  label,
+  checked,
+  onChange,
+}: SwitchOptionProps) {
   return (
     <Space align="center">
       <Text>{label}: </Text>

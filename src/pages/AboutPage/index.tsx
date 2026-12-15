@@ -27,7 +27,7 @@ function openRepository(): void {
   });
 }
 
-export function AboutPage() {
+export default function AboutPage() {
   const { appName, version } = useAppInfoStore((state) => state.info);
 
   const isPortable = import.meta.env.VITE_DISTRIBUTION === "portable";

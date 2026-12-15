@@ -20,6 +20,15 @@ export const useSettingsStore = create<SettingsStore>()(
     }),
     {
       name: SETTING_STORE_KEY,
+      version: 1,
+      migrate: (persistedState) => {
+        const persisted = persistedState as Partial<SettingsStore>;
+
+        return {
+          ...persisted,
+          settings: { ...DEFAULT_SETTINGS, ...persisted.settings },
+        } as SettingsStore;
+      },
     },
   ),
 );

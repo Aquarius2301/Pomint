@@ -3,7 +3,7 @@
  */
 export type DisplayMode = "dark" | "light";
 
-export interface ThemeStore {
+export interface LayoutStore {
   /**
    * Whether the application is in dark mode or light mode.
    */
@@ -14,4 +14,8 @@ export interface ThemeStore {
    * This function updates the `displayMode` state in the store.
    */
   changeMode: () => void;
+
+  sidebarHidden: boolean;
+
+  toggleSidebarHidden: () => void;
 }

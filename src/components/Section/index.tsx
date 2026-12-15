@@ -10,7 +10,7 @@ export interface SectionProps {
   children: ReactNode;
 }
 
-export function Section({
+export default function Section({
   title,
   description,
   rightNode,

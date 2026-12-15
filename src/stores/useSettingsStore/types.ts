@@ -48,6 +48,11 @@ export interface AppSettings {
    * Indicates whether the application should minimize to the system tray when closed.
    */
   enabledTray: boolean;
+  launchOnStartup: boolean;
+  /**
+   * Indicates whether the screen should be kept awake while the timer is running.
+   */
+  keepScreenAwakeDuringTimer: boolean;
 }
 
 export interface SettingsStore {

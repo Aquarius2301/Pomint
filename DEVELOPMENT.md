@@ -123,7 +123,7 @@ The timer, mode switching, tray and most logic still live in the frontend; Rust 
 | Goal | Start here |
 | --- | --- |
 | Change durations/defaults, cycles, auto-start | `src/constants/`, `src/stores/useSettingsStore/` |
-| Change light/dark colors, use Ant Design tokens | `src/stores/useThemeStore/`, `src/styles.css`, components in `src/pages/` |
+| Change light/dark colors, sidebar visibility, use Ant Design tokens | `src/stores/useLayoutStore/`, `src/styles.css`, components in `src/pages/` |
 | Change countdown / mode switching / alarm sound | `src/hooks/useCountdown/`, `src/hooks/usePomodoro/`, `src/utils/sound.ts` |
 | Change notification content | `src/hooks/useTauriNotification.ts` and `src-tauri/src/commands/notify.rs` |
 | Add/edit text, About, in-app Changelog | `src/pages/`, `CHANGELOG.md`, `src/constants/common.ts` |

@@ -11,7 +11,7 @@ const noteGroups = [
   { key: "deleted", label: "Deleted" },
 ] as const;
 
-export function ChangelogPage() {
+export default function ChangelogPage() {
   const { appName } = useAppInfoStore((state) => state.info);
 
   return (

@@ -13,6 +13,8 @@ export {
 } from "./useSystemTray";
 
 export { useElementWidth } from "./useElementWidth";
+export { useAutoStart } from "./useAutoStart";
+export { useKeepScreenAwake } from "./useKeepScreenAwake";
 export {
   useTauriNotification,
   type TauriNotificationReturn,
